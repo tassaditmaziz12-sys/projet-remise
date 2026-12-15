@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../src/Remise.php';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,10 +24,12 @@
 
     <?php
     if (isset($_POST['montant'])) {
-        $montant = $_POST['montant'];
-        $remise = $montant * 0.10;
+        $montant = (float) $_POST['montant'];
 
-        echo "<p>La remise est de " . $remise . " €</p>";
+        $remise = new Remise();
+        $resultat = $remise->calcul($montant);
+
+        echo "<p>La remise est de " . $resultat . " €</p>";
     }
     ?>
 
