@@ -2,8 +2,10 @@
 
 class Remise
 {
+    private float $remise = 0.10;
+
     public function calcul(float $montant): float
     {
-        return $montant * 0.10;
+        return $montant * $this->remise;
     }
 }
